@@ -1,6 +1,6 @@
-# Glossary — Acceso a Datos
+# Glossary — DAM (Acceso a Datos + Programación)
 
-Glosario completo de términos, convenciones y decisiones técnicas del módulo.
+Glosario completo de términos, convenciones y decisiones técnicas de ambos módulos.
 
 ## Acrónimos y términos
 | Término | Significado | Contexto |
@@ -11,7 +11,13 @@ Glosario completo de términos, convenciones y decisiones técnicas del módulo.
 | ORM | Object-Relational Mapping | Hibernate, Exposed, Room — alternativa a JDBC directo |
 | SGBD | Sistema Gestor de Bases de Datos | MySQL, PostgreSQL, SQLite |
 | gh-deploy | `mkdocs gh-deploy` | Publicar en GitHub Pages |
-| bóveda | Sistema de memoria de Claude | CLAUDE.md + memory/ |
+| bóveda | Sistema de memoria de Claude | CLAUDE.md + memory/ = Obsidian vault |
+| 1_DAM_PROGR | Módulo Programación, 1r DAM | Carpeta en 2026_2027/modulos/ |
+| TorneoFPS | Examen 1ª eval Programación | Gestión FPS con arrays y matrices |
+| MVP | Mejor Jugador de la Partida | SIEMPRE expandir, nunca abreviar solo |
+| Puntuación | kills + asistencias − muertes | Fórmula TorneoFPS (NO llamar KDA) |
+| stats 3×5 | Matriz del examen TorneoFPS | 3 filas=stats, 5 cols=jugadores |
+| Dam2627 | Contraseña ZIP TorneoFPS | `zip -P "Dam2627" TorneoFPS.zip TorneoFPS.java` |
 
 ## Convenciones de código
 | Convención | Regla |
