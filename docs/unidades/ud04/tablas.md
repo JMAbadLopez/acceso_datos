@@ -12,7 +12,7 @@ Exposed facilita la definición de columnas con métodos que reflejan tipos SQL,
 | :--- | :--- | :--- | :--- |
 | `integer(name)` | `INT` | `Int` | Para números enteros. |
 | `long(name)` | `BIGINT` | `Long` | Para números muy grandes (IDs de mucha concurrencia). |
-| `varchar(name, length)`| `VARCHAR` | `String` | Cadenas de texto de longitud limitada. |
+| `varchar(name, length)` | `VARCHAR` | `String` | Cadenas de texto de longitud limitada. |
 | `text(name)` | `TEXT` | `String` | Cadenas de texto largas sin límite fijo. |
 | `bool(name)` | `BOOLEAN` | `Boolean` | Valores true/false. |
 | `double(name)` | `DOUBLE` | `Double` | Números con coma flotante. |
@@ -71,6 +71,11 @@ object Usuarios : Table("usuarios") {
     override val primaryKey = PrimaryKey(id)
 }
 ```
+
+!!! info "📚 Para saber más: Definición de tablas en Exposed"
+    Exposed ofrece muchas más opciones para modelar tu esquema, como columnas opcionales (`.nullable()`), valores por defecto (`.default()`), índices, claves foráneas (`.references()`) o el atajo `IntIdTable` para tablas con clave primaria autoincremental.
+
+    Puedes consultar todos los detalles y ejemplos en la [documentación oficial de JetBrains Exposed — Working with Tables](https://www.jetbrains.com/help/exposed/working-with-tables.html).
 
 ## Integración con la Conexión
 
@@ -236,4 +241,3 @@ El primer paso para consolidar el conocimiento es definir la estructura de las t
 
     !!! danger "Reto extra"
         Define también la tabla de relación `ListasVideojuegos : Table("listas_videojuegos")` con las columnas `id_lista` (FK) y `id_videojuego` (FK). Crea las claves foráneas con `.references(Listas.id_lista)` y `.references(Videojuegos.id)` y añádela a `SchemaUtils.create(...)`.
-
