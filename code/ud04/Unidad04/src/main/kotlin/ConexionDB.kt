@@ -9,14 +9,14 @@ import java.sql.SQLException
 object ConexionDB {
 
     // Configuración de la unidad anterior
-    private const val HOST = "192.168.56.101"
+    private const val HOST = "localhost"
     private const val PORT = 3306
-    private const val DATABASE = "orm" // Nombre de nuestra BD
+    private const val DATABASE = "videojuegos" // Nombre de nuestra BD
     private const val USER = "dam"
     private const val PASSWORD = "Dam2627"
 
     // URL JDBC para MySQL, ahora utilizada por Exposed
-    private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid"
+    private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid&allowPublicKeyRetrieval=true"
 
     // Propiedad para almacenar la instancia de la base de datos de Exposed
     lateinit var db: Database // LA INSTANCIA DE LA CONEXIÓN EXPOSED

@@ -116,7 +116,7 @@ object ConexionBD {
     private const val PASSWORD = "PASSWORD_BD"
     
     // URL JDBC para MySQL, usada por Exposed
-    private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid"
+    private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid&allowPublicKeyRetrieval=true"
 
     // Propiedad para almacenar la instancia de la base de datos de Exposed
     lateinit var db: Database // LA INSTANCIA DE LA CONEXIÓN EXPOSED
@@ -243,4 +243,3 @@ Comenzaremos con nuestro proyecto. Como siempre, preparemos el entorno para pode
         ❌ C) `lateinit` no acelera ninguna operación. Solo pospone la inicialización hasta que el programador la ejecute explícitamente.
 
         ❌ D) Kotlin sí permite propiedades no-nullable en `object`, siempre que se inicialicen en la declaración o en el bloque `init`. `lateinit` es necesario aquí porque la inicialización ocurre en una función posterior.
-
