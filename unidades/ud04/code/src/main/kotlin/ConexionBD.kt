@@ -3,6 +3,7 @@ import org.jetbrains.exposed.sql.SchemaUtils
 import org.jetbrains.exposed.sql.transactions.transaction
 import schemas.ListasVideojuegos
 import schemas.Listas
+import schemas.Usuarios
 import schemas.Videojuegos
 
 object ConexionBD {
@@ -37,7 +38,7 @@ object ConexionBD {
         // Pass 'db' to specify which connection to use
         transaction(db) {
             // Creates the tables if they do not exist yet
-            SchemaUtils.create(Videojuegos, Listas, ListasVideojuegos)
+            SchemaUtils.create(Videojuegos, Usuarios, Listas, ListasVideojuegos)
         }
 
         println("[ConexionBD] Connected to: $DATABASE")

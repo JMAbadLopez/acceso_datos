@@ -11,10 +11,11 @@ import schemas.Videojuegos
 
 object ListaDAO {
 
-    fun insertarLista(nombre: String): Int {
+    fun insertarLista(nombre: String, idUsuario: Int): Int {
         return transaction(ConexionBD.db) {
             Listas.insert {
-                it[Listas.nombre] = nombre
+                it[Listas.nombre]    = nombre
+                it[Listas.idUsuario] = idUsuario
             }[Listas.id]
         }
     }

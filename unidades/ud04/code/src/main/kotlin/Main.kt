@@ -1,4 +1,5 @@
 import dao.ListaDAO
+import dao.UsuarioDAO
 import dao.VideojuegoDAO
 
 fun main() {
@@ -6,9 +7,9 @@ fun main() {
 
     // Seed data: insert 5 videojuegos if the table is empty
     if (VideojuegoDAO.obtenerTodosLosVideojuegos().isEmpty()) {
-        VideojuegoDAO.insertarVideojuego("Zelda: Breath of the Wild", "Aventura",  2017, 9.3)
-        VideojuegoDAO.insertarVideojuego("Red Dead Redemption 2",     "Aventura",  2018, 9.5)
-        VideojuegoDAO.insertarVideojuego("Hades",                     "Roguelike", 2020, 9.0)
+        VideojuegoDAO.insertarVideojuego("Zelda: Breath of the Wild", "Aventura",     2017, 9.3)
+        VideojuegoDAO.insertarVideojuego("Red Dead Redemption 2",     "Aventura",     2018, 9.5)
+        VideojuegoDAO.insertarVideojuego("Hades",                     "Roguelike",    2020, 9.0)
         VideojuegoDAO.insertarVideojuego("Hollow Knight",             "Metroidvania", 2017, 8.8)
         VideojuegoDAO.insertarVideojuego("Celeste",                   "Plataformas",  2018, 9.0)
         println("Seed data inserted.\n")
@@ -30,11 +31,15 @@ fun main() {
             6. Actualizar nota
             7. Eliminar videojuego
 
+            --- USUARIOS ---
+            8. Crear usuario
+            9. Eliminar usuario
+
             --- LISTAS ---
-            8. Crear lista
-            9. Eliminar lista
-            10. Añadir videojuego a una lista
-            11. Ver videojuegos de una lista
+            10. Crear lista
+            11. Eliminar lista
+            12. Añadir videojuego a una lista
+            13. Ver videojuegos de una lista
 
             0. Salir
             ==========================================
@@ -93,21 +98,33 @@ fun main() {
                 println("Videojuego eliminado.")
             }
             8 -> {
-                print("Nombre de la lista: "); val nombre = scanner.nextLine()
-                val id = ListaDAO.insertarLista(nombre)
-                println("Lista creada con ID $id.")
+                print("Nombre del usuario: "); val nombre = scanner.nextLine()
+                print("Email: ");              val email  = scanner.nextLine()
+                val id = UsuarioDAO.insertarUsuario(nombre, email)
+                println("Usuario creado con ID $id.")
             }
             9 -> {
+                print("ID del usuario a eliminar: "); val id = scanner.nextInt(); scanner.nextLine()
+                UsuarioDAO.eliminarUsuario(id)
+                println("Usuario eliminado.")
+            }
+            10 -> {
+                print("Nombre de la lista: ");       val nombre    = scanner.nextLine()
+                print("ID del usuario propietario: "); val idUsuario = scanner.nextInt(); scanner.nextLine()
+                val id = ListaDAO.insertarLista(nombre, idUsuario)
+                println("Lista creada con ID $id.")
+            }
+            11 -> {
                 print("ID de la lista a eliminar: "); val id = scanner.nextInt(); scanner.nextLine()
                 ListaDAO.eliminarLista(id)
                 println("Lista eliminada.")
             }
-            10 -> {
+            12 -> {
                 print("ID de la lista: ");       val idLista      = scanner.nextInt()
                 print("ID del videojuego: ");    val idVideojuego = scanner.nextInt(); scanner.nextLine()
                 ListaDAO.anyadirALista(idLista, idVideojuego)
             }
-            11 -> {
+            13 -> {
                 print("ID de la lista: "); val idLista = scanner.nextInt(); scanner.nextLine()
                 val videojuegos = ListaDAO.obtenerVideojuegosDeUnaLista(idLista)
                 if (videojuegos.isEmpty()) println("La lista está vacía.")
