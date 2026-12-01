@@ -95,7 +95,7 @@ Vamos a preparar ahora nuestro **Objeto de conexión a la Base de Datos**.
 
 Como vimos en la anterior unidad, este objeto nos facilitará gestionar la manera en la que nos conectamos con nuestro servidor. En nuestro caso, seguiremos trabajando con *MySQL*.
 
-Aquí tienes el código de nuestro objeto **ConexionDB** (ubicado en `ConexionDB.kt`), con la configuración de la unidad anterior y la integración de Exposed.
+Aquí tienes el código de nuestro objeto **ConexionBD** (ubicado en `ConexionBD.kt`), con la configuración de la unidad anterior y la integración de Exposed.
 
 ```kotlin
 import org.jetbrains.exposed.sql.Database
@@ -106,28 +106,28 @@ import java.sql.DriverManager
 import java.sql.SQLException
 import java.sql.Connection 
 
-object ConexionDB {
+object ConexionBD {
     
-    // Configuración de la unidad anterior 
+    // Connection settings 
     private const val HOST = "IP_HOST"
     private const val PORT = 3306
-    private const val DATABASE = "NOMBRE_BD" // Nombre de nuestra BD
+    private const val DATABASE = "NOMBRE_BD" // Database name
     private const val USER = "USUARIO_BD"
     private const val PASSWORD = "PASSWORD_BD"
     
-    // URL JDBC para MySQL, ahora utilizada por Exposed
+    // JDBC URL for MySQL, used by Exposed
     private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid"
 
-    // Propiedad para almacenar la instancia de la base de datos de Exposed
-    lateinit var db: Database // LA INSTANCIA DE LA CONEXIÓN EXPOSED
+    // Exposed Database instance
+    lateinit var db: Database // EXPOSED DATABASE INSTANCE
     
     /**
-     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.
-     * (CE b: Configuración de la herramienta ORM)
+     * Attempts to establish the connection with Exposed and initializes the DB schema.
+     * (CE b: ORM tool configuration)
      */
-    fun conectar() {
+    fun connect() {
         try {
-            // 1. Establece la conexión con la base de datos a través de Exposed
+            // 1. Establish the database connection via Exposed
             db = Database.connect(
                 url = URL, 
                 user = USER, 
@@ -146,9 +146,9 @@ object ConexionDB {
     }
     
     /**
-     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.
+     * Test function to verify the connection, keeping the structure from Unit 3.
      */
-    fun testConexion(): Boolean {
+    fun testConnection(): Boolean {
         return try {
             DriverManager.getConnection(URL, USER, PASSWORD)?.use { conn ->
                 println("Test: Conexión JDBC pura establecida con éxito.")
@@ -178,7 +178,7 @@ lateinit var db: Database
 ##### ¿Por qué `lateinit`?
 
 * **Definición:** `lateinit` es una palabra clave de Kotlin que significa "inicialización tardía" (*late initialization*).
-* **Necesidad:** La conexión a la base de datos es una operación de E/S que ocurre **después** de que el objeto `ConexionDB` se construye, específicamente dentro de la función `conectar()`.
+* **Necesidad:** La conexión a la base de datos es una operación de E/S que ocurre **después** de que el objeto `ConexionBD` se construye, específicamente dentro de la función `conectar()`.
 * **Solución:** Al usar `lateinit`, le decimos al compilador de Kotlin: "Confía en mí, esta variable será inicializada con un valor válido antes de que sea utilizada por primera vez." Esto evita errores de compilación sin forzarnos a declarar la variable como `null` o inicializarla con un valor falso.
 
 ##### Uso dentro de Exposed: La Transacción
@@ -186,12 +186,12 @@ lateinit var db: Database
 La variable `db` se utiliza como argumento obligatorio en los bloques transaccionales:
 
 ```kotlin
-transaction(ConexionDB.db) {
+transaction(ConexionBD.db) {
     // Aquí se ejecutan consultas o DDL
 }
 ```
 
-* Al pasar `ConexionDB.db` a la función `transaction()`, aseguramos que Exposed dirija todas las sentencias SQL (INSERT, SELECT, CREATE TABLE) al servidor MySQL que definimos en la `URL`.
+* Al pasar `ConexionBD.db` a la función `transaction()`, aseguramos que Exposed dirija todas las sentencias SQL (INSERT, SELECT, CREATE TABLE) al servidor MySQL que definimos en la `URL`.
 
 ## 🎯 **Práctica 1. Creación del Proyecto y la Base de Datos**
 
@@ -200,9 +200,9 @@ Comenzaremos con nuestro proyecto. Como siempre, preparemos el entorno para pode
 !!! warning "🎯 Práctica 1. Creación del Proyecto y la Base de Datos"
     1. Crea un nuevo proyecto Kotlin/JVM en IntelliJ y nómbralo **`videojuegos-orm`**.
     2. Actualiza el fichero `build.gradle.kts` con las dependencias de Exposed y el driver MySQL tal como se indica en el ejemplo del profesor.
-    3. Crea el archivo `ConexionDB.kt` y configúralo para conectarte a tu servidor MySQL (base de datos `videojuegos`).
+    3. Crea el archivo `ConexionBD.kt` y configúralo para conectarte a tu servidor MySQL (base de datos `videojuegos`).
     4. Crea el archivo `Main.kt` con la función `main`.
-    5. Ejecuta la función `testConexion()` para asegurarte de que tu servidor MySQL está operativo y la conexión es correcta.
+    5. Ejecuta la función `testConnection()` para asegurarte de que tu servidor MySQL está operativo y la conexión es correcta.
 
 !!! example "Autoevaluación"
 
@@ -225,11 +225,11 @@ Comenzaremos con nuestro proyecto. Como siempre, preparemos el entorno para pode
 
         ❌ D) Ambos mecanismos ofrecen protección frente a inyección SQL cuando se usan correctamente (PreparedStatement en JDBC, DSL en Exposed). Ninguno es inherentemente más seguro que el otro por defecto.
 
-    **Pregunta 2: En el objeto `ConexionDB`, la variable `db` se declara con `lateinit`. ¿Por qué es necesario usar `lateinit` en lugar de inicializarla directamente?**
+    **Pregunta 2: En el objeto `ConexionBD`, la variable `db` se declara con `lateinit`. ¿Por qué es necesario usar `lateinit` en lugar de inicializarla directamente?**
 
     A) Porque `Database` no es un tipo nullable y Kotlin obliga a usar `lateinit` para cualquier objeto de librerías externas.
 
-    B) Porque la conexión a la base de datos es una operación de E/S que ocurre en tiempo de ejecución dentro de `conectar()`, después de que el objeto `ConexionDB` ya ha sido construido; `lateinit` permite declarar la variable sin asignarle valor hasta ese momento.
+    B) Porque la conexión a la base de datos es una operación de E/S que ocurre en tiempo de ejecución dentro de `conectar()`, después de que el objeto `ConexionBD` ya ha sido construido; `lateinit` permite declarar la variable sin asignarle valor hasta ese momento.
 
     C) Porque `lateinit` hace que la conexión sea más rápida al deferirla hasta el primer uso en una consulta.
 
@@ -238,7 +238,7 @@ Comenzaremos con nuestro proyecto. Como siempre, preparemos el entorno para pode
     ??? quote "Solución"
         ❌ A) `lateinit` no es obligatorio para tipos no-nullable de librerías externas. Es una elección del diseño, no una imposición del compilador.
 
-        ✅ B) El `object ConexionDB` se inicializa de forma lazy al primer acceso, pero la variable `db` no puede recibir su valor hasta que se ejecute `conectar()`. `lateinit` le dice al compilador "confía en mí, esta variable tendrá valor antes de usarse" y evita declarar `db` como nullable (`Database?`), lo que obligaría a usar `?.` en cada uso.
+        ✅ B) El `object ConexionBD` se inicializa de forma lazy al primer acceso, pero la variable `db` no puede recibir su valor hasta que se ejecute `conectar()`. `lateinit` le dice al compilador "confía en mí, esta variable tendrá valor antes de usarse" y evita declarar `db` como nullable (`Database?`), lo que obligaría a usar `?.` en cada uso.
 
         ❌ C) `lateinit` no acelera ninguna operación. Solo pospone la inicialización hasta que el programador la ejecute explícitamente.
 

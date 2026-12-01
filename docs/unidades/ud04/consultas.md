@@ -25,7 +25,7 @@ Vamos a crear una función que busque usuarios que hayan nacido antes de un año
 ```kotlin
 fun obtenerUsuariosMayoresQue(fechaLimite: LocalDate): List<UsuarioDTO> {
 
-    return transaction(ConexionDB.db) {
+    return transaction(ConexionBD.db) {
 
         // WHERE fecha_nacimiento < 'fechaLimite'
         Usuarios.selectAll().where { Usuarios.fechaNacimiento less fechaLimite }
@@ -54,7 +54,7 @@ fun obtenerUsuariosMayoresQue(fechaLimite: LocalDate): List<UsuarioDTO> {
 ```kotlin
 fun main() {
 
-    ConexionDB.conectar()
+    ConexionBD.connect()
 
     val fechaLimite = LocalDate.of(2001, 1, 1)
     val consulta = obtenerUsuariosMayoresQue(fechaLimite)
@@ -79,13 +79,13 @@ Buscamos usuarios cuyo nombre empiece por 'I' **Y** que hayan nacido después de
 fun buscarUsuariosPorFiltro(): List<UsuarioDTO> {
     val limiteNacimiento = LocalDate.of(2000, 1, 1)
 
-    return transaction(ConexionDB.db) {
+    return transaction(ConexionBD.db) {
 
         // WHERE nombre LIKE 'I%' AND fecha_nacimiento > '2000-01-01'
         Usuarios.selectAll()
             .where { (Usuarios.nombre like "A%") and (Usuarios.fechaNacimiento greater limiteNacimiento) }
             .map { resultRow ->
-            // ... (Mapeo a UsuarioDTO)
+            // ... (Map to UsuarioDTO)
             UsuarioDTO(
                 id = resultRow[Usuarios.id],
                 nombre = resultRow[Usuarios.nombre],
@@ -125,13 +125,13 @@ Listamos todos los usuarios ordenados por su fecha de nacimiento (los más jóve
 ```kotlin
 fun obtenerUsuariosOrdenadosPorNacimiento(): List<UsuarioDTO> {
     
-    return transaction(ConexionDB.db) {
-        // CE f: Consulta con ordenación.
+    return transaction(ConexionBD.db) {
+        // CE f: Query with ordering
         // SELECT * FROM usuarios ORDER BY fecha_nacimiento DESC
         Usuarios.selectAll()
-            .orderBy(Usuarios.fechaNacimiento, SortOrder.DESC) // DESC: del más reciente al más antiguo
+            .orderBy(Usuarios.fechaNacimiento, SortOrder.DESC) // DESC: from most recent to oldest
             .map { resultRow -> 
-                // ... (Mapeo a UsuarioDTO)
+                // ... (Map to UsuarioDTO)
                 UsuarioDTO(
                     id = resultRow[Usuarios.id],
                     nombre = resultRow[Usuarios.nombre],

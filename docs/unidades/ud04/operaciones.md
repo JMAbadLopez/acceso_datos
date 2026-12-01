@@ -10,12 +10,12 @@ Antes de realizar cualquier operación de base de datos (incluso una simple lect
 import org.jetbrains.exposed.sql.transactions.transaction
 
 // Todas las operaciones CRUD deben ir dentro de este bloque
-transaction(ConexionDB.db) {
+transaction(ConexionBD.db) {
     // Aquí ejecutamos las inserciones, consultas o actualizaciones.
 }
 ```
 
-> **¡Importante\!** El argumento `ConexionDB.db` nos asegura que la transacción se ejecute en nuestra base de datos MySQL configurada.
+> **¡Importante\!** El argumento `ConexionBD.db` nos asegura que la transacción se ejecute en nuestra base de datos MySQL configurada.
 
 ## 2. Operación C: Creación (Insertar Registros)
 
@@ -24,17 +24,17 @@ La inserción es el primer mecanismo de persistencia. Utilizamos el método `ins
 ### 2.1 Código de Inserción
 
 ```kotlin
-import Usuarios // Importamos el objeto de la tabla
+import Usuarios // Import the table object
 import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.time.LocalDate
 
 fun insertarUsuario(nombre: String, mail: String, passwordHash: String, fechaNac: LocalDate) {
-    transaction(ConexionDB.db) {
+    transaction(ConexionBD.db) {
         
-        // 1. Ejecutamos la función insert en el objeto de la tabla
+        // 1. Execute the insert function on the table object
         val idGenerado = Usuarios.insert {
-            // CE d: Aplicamos mecanismos de persistencia a los objetos
+            // CE d: Applying object persistence mechanisms
             it[Usuarios.nombre] = nombre
             it[Usuarios.mail] = mail
             it[Usuarios.password] = passwordHash
@@ -63,7 +63,7 @@ fun insertarUsuario(nombre: String, mail: String, passwordHash: String, fechaNac
 
 ```kotlin
 fun main() {
-    ConexionDB.conectar()
+    ConexionBD.connect()
     
     insertarUsuario("Atenea", "atenea@mail.com", "hash123", LocalDate.of(1999, 5, 20))
     insertarUsuario("Hera", "hera@mail.com", "hash456", LocalDate.of(2004, 10, 15))
@@ -98,7 +98,7 @@ import org.jetbrains.exposed.sql.transactions.transaction
 
 fun obtenerTodosLosUsuarios(): List<UsuarioDTO> {
     
-    return transaction(ConexionDB.db) {
+    return transaction(ConexionBD.db) {
         
         Usuarios.selectAll() // Seleccionamos todas las filas de la tabla
             .map { resultRow -> // Mapeamos cada fila a nuestro objeto UsuarioDTO
@@ -150,11 +150,11 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 
 fun actualizarMail(usuarioId: Int, nuevoMail: String) {
-    transaction(ConexionDB.db) {
+    transaction(ConexionBD.db) {
 
-        // 1. Usamos la función update y le pasamos la condición 'where'
+        // 1. Use the update function with the 'where' condition
         val filasAfectadas = Usuarios.update({ Usuarios.id eq usuarioId }) {
-            // CE e: Modificamos el objeto persistente
+            // CE e: Modifying the persistent object
             it[Usuarios.mail] = nuevoMail
         }
 
@@ -195,9 +195,9 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 
 fun eliminarUsuario(usuarioId: Int) {
-    transaction(ConexionDB.db) {
+    transaction(ConexionBD.db) {
         
-        // 1. Usamos la función deleteWhere y definimos la condición
+        // 1. Use deleteWhere and define the condition
         val filasAfectadas = Usuarios.deleteWhere { Usuarios.id eq usuarioId }
         
         if (filasAfectadas > 0) {
@@ -280,7 +280,7 @@ Hemos visto todas las operaciones básicas. Ahora aplícalas al **Catálogo de V
         * `fun obtenerTodosLosVideojuegos(): List<Videojuego>` → SELECT ALL mapeado a `Videojuego`.
         * `fun actualizarNota(id: Int, nuevaNota: Double)` → UPDATE de la columna `nota`.
         * `fun eliminarVideojuego(id: Int)` → DELETE por ID.
-    3. Asegúrate de que **todas** las funciones están dentro de `transaction(ConexionDB.db) { ... }`.
+    3. Asegúrate de que **todas** las funciones están dentro de `transaction(ConexionBD.db) { ... }`.
     4. En `Main.kt`, llama a las funciones para simular la gestión del catálogo:
         - Inserta los 5 videojuegos del proyecto: *Zelda: Breath of the Wild*, *Red Dead Redemption 2*, *Hades*, *Hollow Knight* y *Celeste*.
         - Lista todos los videojuegos.

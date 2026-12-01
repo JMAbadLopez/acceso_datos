@@ -74,19 +74,19 @@ object Usuarios : Table("usuarios") {
 
 ## Integración con la Conexión
 
-Ahora debemos asegurar que la tabla `Usuarios` se cree o se verifique cada vez que la aplicación se inicia. Para ello, añadimos lo siguiente en el método `conectar()` de nuestro objeto `ConexionDB`.
+Ahora debemos asegurar que la tabla `Usuarios` se cree o se verifique cada vez que la aplicación se inicia. Para ello, añadimos lo siguiente en el método `conectar()` de nuestro objeto `ConexionBD`.
 
 ```kotlin
-    // Pasamos 'db' para indicar qué conexión usar.
+    // Pass 'db' to specify which connection to use
     transaction(db) {
-        // Crea la tabla 'Usuarios' (y cualquier otra tabla que definamos e importemos)
+        // Creates the 'Usuarios' table (and any other imported tables)
         SchemaUtils.create(Usuarios)
         println("Esquema de la tabla 'Usuarios' verificado/creado.")
     }
 ```
 
 !!! success "🔍 Ejecutar y Analizar: Creación del esquema en MySQL"
-    Asegúrate de que tu archivo `ConexionDB.kt` incluya la función nueva de `conectar` con la creación del objeto `Usuarios`. **OJO** posiblemente, tendrás que actualizar o importar librerías. Llama a `ConexionDB.conectar()` desde `main` y verifica que la salida por consola es:
+    Asegúrate de que tu archivo `ConexionBD.kt` incluya la función nueva de `conectar` con la creación del objeto `Usuarios`. **OJO** posiblemente, tendrás que actualizar o importar librerías. Llama a `ConexionBD.connect()` desde `main` y verifica que la salida por consola es:
 
     ```
     Conexión a MySQL establecida con éxito usando Exposed.
@@ -95,7 +95,7 @@ Ahora debemos asegurar que la tabla `Usuarios` se cree o se verifique cada vez q
 
     Comprueba también en IntelliJ Database (o MySQL Workbench) que la tabla `usuarios` aparece con las cinco columnas definidas.
 
-El archivo `ConexionDB.kt` debe ser algo así:
+El archivo `ConexionBD.kt` debe ser algo así:
 
 ```kotlin
 import org.jetbrains.exposed.sql.Database
@@ -104,27 +104,27 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import java.sql.DriverManager
 import java.sql.SQLException
 
-object ConexionDB {
+object ConexionBD {
 
-    // Configuración de la unidad anterior 
+    // Connection settings 
     private const val HOST = "IP_HOST"
     private const val PORT = 3306
-    private const val DATABASE = "NOMBRE_BD" // Nombre de nuestra BD
+    private const val DATABASE = "NOMBRE_BD" // Database name
     private const val USER = "USUARIO_BD"
     private const val PASSWORD = "PASSWORD_BD"
     
-    // URL JDBC para MySQL, ahora utilizada por Exposed
+    // JDBC URL for MySQL, used by Exposed
     private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid"
 
-    // Propiedad para almacenar la instancia de la base de datos de Exposed
-    lateinit var db: Database // LA INSTANCIA DE LA CONEXIÓN EXPOSED
+    // Exposed Database instance
+    lateinit var db: Database // EXPOSED DATABASE INSTANCE
 
     /**
-     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.
+     * Attempts to establish the connection with Exposed and initializes the DB schema.
      */
-    fun conectar() {
+    fun connect() {
         try {
-            // 1. Establece la conexión con la base de datos a través de Exposed
+            // 1. Establish the database connection via Exposed
             db = Database.connect(
                 url = URL,
                 user = USER,
@@ -132,9 +132,9 @@ object ConexionDB {
             )
             println("Conexión a MySQL establecida con éxito usando Exposed.")
 
-            // Pasamos 'db' para indicar qué conexión usar.
+            // Pass 'db' to specify which connection to use
             transaction(db) {
-                // Crea la tabla 'Usuarios' (y cualquier otra tabla que definamos e importemos)
+                // Creates the 'Usuarios' table (and any other imported tables)
                 SchemaUtils.create(Usuarios)
                 println("Esquema de la tabla 'Usuarios' verificado/creado.")
             }
@@ -148,9 +148,9 @@ object ConexionDB {
     }
 
     /**
-     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.
+     * Test function to verify the connection, keeping the structure from Unit 3.
      */
-    fun testConexion(): Boolean {
+    fun testConnection(): Boolean {
         return try {
             DriverManager.getConnection(URL, USER, PASSWORD)?.use { conn ->
                 println("Test: Conexión JDBC pura establecida con éxito.")
@@ -231,7 +231,7 @@ El primer paso para consolidar el conocimiento es definir la estructura de las t
 
     1. Crea el fichero `Videojuegos.kt` en el paquete `schemas` con el `object Videojuegos : Table("videojuegos")` y sus cinco columnas.
     2. Crea el fichero `Listas.kt` con el `object Listas : Table("listas")` y sus dos columnas.
-    3. Actualiza la función `conectar()` en `ConexionDB.kt` para que ejecute `SchemaUtils.create(Videojuegos, Listas)` dentro de la transacción.
+    3. Actualiza la función `conectar()` en `ConexionBD.kt` para que ejecute `SchemaUtils.create(Videojuegos, Listas)` dentro de la transacción.
     4. Ejecuta el proyecto y verifica en IntelliJ Database (o MySQL Workbench) que las dos tablas aparecen con las columnas correctas.
 
     !!! danger "Reto extra"
