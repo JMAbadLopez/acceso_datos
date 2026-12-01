@@ -1875,6 +1875,11 @@
 <a id="__codelineno-0-29" name="__codelineno-0-29"></a><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">primaryKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrimaryKey</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
 <a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">📚 Para saber más: Definición de tablas en Exposed</p>
+<p>Exposed ofrece muchas más opciones para modelar tu esquema, como columnas opcionales (<code>.nullable()</code>), valores por defecto (<code>.default()</code>), índices, claves foráneas (<code>.references()</code>) o el atajo <code>IntIdTable</code> para tablas con clave primaria autoincremental.</p>
+<p>Puedes consultar todos los detalles y ejemplos en la <a href="https://www.jetbrains.com/help/exposed/working-with-tables.html">documentación oficial de JetBrains Exposed — Working with Tables</a>.</p>
+</div>
 <h2 id="integracion-con-la-conexion">Integración con la Conexión</h2>
 <p>Ahora debemos asegurar que la tabla <code>Usuarios</code> se cree o se verifique cada vez que la aplicación se inicia. Para ello, añadimos lo siguiente en el método <code>conectar()</code> de nuestro objeto <code>ConexionBD</code>.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
