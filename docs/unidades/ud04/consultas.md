@@ -85,7 +85,7 @@ fun buscarUsuariosPorFiltro(): List<UsuarioDTO> {
         Usuarios.selectAll()
             .where { (Usuarios.nombre like "A%") and (Usuarios.fechaNacimiento greater limiteNacimiento) }
             .map { resultRow ->
-            // ... (Map to UsuarioDTO)
+            // ... (Mapeo a UsuarioDTO)
             UsuarioDTO(
                 id = resultRow[Usuarios.id],
                 nombre = resultRow[Usuarios.nombre],
@@ -126,12 +126,12 @@ Listamos todos los usuarios ordenados por su fecha de nacimiento (los más jóve
 fun obtenerUsuariosOrdenadosPorNacimiento(): List<UsuarioDTO> {
     
     return transaction(ConexionBD.db) {
-        // CE f: Query with ordering
+        // CE f: Consulta con ordenación
         // SELECT * FROM usuarios ORDER BY fecha_nacimiento DESC
         Usuarios.selectAll()
-            .orderBy(Usuarios.fechaNacimiento, SortOrder.DESC) // DESC: from most recent to oldest
+            .orderBy(Usuarios.fechaNacimiento, SortOrder.DESC) // DESC: del más reciente al más antiguo
             .map { resultRow -> 
-                // ... (Map to UsuarioDTO)
+                // ... (Mapeo a UsuarioDTO)
                 UsuarioDTO(
                     id = resultRow[Usuarios.id],
                     nombre = resultRow[Usuarios.nombre],

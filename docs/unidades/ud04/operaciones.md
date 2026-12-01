@@ -24,7 +24,7 @@ La inserción es el primer mecanismo de persistencia. Utilizamos el método `ins
 ### 2.1 Código de Inserción
 
 ```kotlin
-import Usuarios // Import the table object
+import Usuarios // Importamos el objeto de la tabla
 import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.time.LocalDate
@@ -32,9 +32,9 @@ import java.time.LocalDate
 fun insertarUsuario(nombre: String, mail: String, passwordHash: String, fechaNac: LocalDate) {
     transaction(ConexionBD.db) {
         
-        // 1. Execute the insert function on the table object
+        // 1. Ejecutamos la función insert en el objeto de la tabla
         val idGenerado = Usuarios.insert {
-            // CE d: Applying object persistence mechanisms
+            // CE d: Aplicamos mecanismos de persistencia a los objetos
             it[Usuarios.nombre] = nombre
             it[Usuarios.mail] = mail
             it[Usuarios.password] = passwordHash
@@ -152,9 +152,9 @@ import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 fun actualizarMail(usuarioId: Int, nuevoMail: String) {
     transaction(ConexionBD.db) {
 
-        // 1. Use the update function with the 'where' condition
+        // 1. Usamos la función update y le pasamos la condición 'where'
         val filasAfectadas = Usuarios.update({ Usuarios.id eq usuarioId }) {
-            // CE e: Modifying the persistent object
+            // CE e: Modificamos el objeto persistente
             it[Usuarios.mail] = nuevoMail
         }
 
@@ -197,7 +197,7 @@ import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 fun eliminarUsuario(usuarioId: Int) {
     transaction(ConexionBD.db) {
         
-        // 1. Use deleteWhere and define the condition
+        // 1. Usamos la función deleteWhere y definimos la condición
         val filasAfectadas = Usuarios.deleteWhere { Usuarios.id eq usuarioId }
         
         if (filasAfectadas > 0) {

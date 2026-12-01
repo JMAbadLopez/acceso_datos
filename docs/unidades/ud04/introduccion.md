@@ -108,26 +108,26 @@ import java.sql.Connection
 
 object ConexionBD {
     
-    // Connection settings 
+    // Configuración de la conexión 
     private const val HOST = "IP_HOST"
     private const val PORT = 3306
-    private const val DATABASE = "NOMBRE_BD" // Database name
+    private const val DATABASE = "NOMBRE_BD" // Nombre de la BD
     private const val USER = "USUARIO_BD"
     private const val PASSWORD = "PASSWORD_BD"
     
-    // JDBC URL for MySQL, used by Exposed
+    // URL JDBC para MySQL, usada por Exposed
     private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid"
 
-    // Exposed Database instance
-    lateinit var db: Database // EXPOSED DATABASE INSTANCE
+    // Propiedad para almacenar la instancia de la base de datos de Exposed
+    lateinit var db: Database // LA INSTANCIA DE LA CONEXIÓN EXPOSED
     
     /**
-     * Attempts to establish the connection with Exposed and initializes the DB schema.
-     * (CE b: ORM tool configuration)
+     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.
+     * (CE b: Configuración de la herramienta ORM)
      */
     fun connect() {
         try {
-            // 1. Establish the database connection via Exposed
+            // 1. Establece la conexión con la BD a través de Exposed
             db = Database.connect(
                 url = URL, 
                 user = USER, 
@@ -146,7 +146,7 @@ object ConexionBD {
     }
     
     /**
-     * Test function to verify the connection, keeping the structure from Unit 3.
+     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.
      */
     fun testConnection(): Boolean {
         return try {

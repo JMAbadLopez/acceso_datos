@@ -12,7 +12,7 @@ fun main() {
         VideojuegoDAO.insertarVideojuego("Hades",                     "Roguelike",    2020, 9.0)
         VideojuegoDAO.insertarVideojuego("Hollow Knight",             "Metroidvania", 2017, 8.8)
         VideojuegoDAO.insertarVideojuego("Celeste",                   "Plataformas",  2018, 9.0)
-        println("Seed data inserted.\n")
+        println("Datos iniciales insertados.\n")
     }
 
     var opcion: Int

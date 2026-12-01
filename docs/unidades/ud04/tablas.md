@@ -77,9 +77,9 @@ object Usuarios : Table("usuarios") {
 Ahora debemos asegurar que la tabla `Usuarios` se cree o se verifique cada vez que la aplicación se inicia. Para ello, añadimos lo siguiente en el método `conectar()` de nuestro objeto `ConexionBD`.
 
 ```kotlin
-    // Pass 'db' to specify which connection to use
+    // Pasamos 'db' para indicar qué conexión usar
     transaction(db) {
-        // Creates the 'Usuarios' table (and any other imported tables)
+        // Crea las tablas (y cualquier otra tabla que definamos e importemos)
         SchemaUtils.create(Usuarios)
         println("Esquema de la tabla 'Usuarios' verificado/creado.")
     }
@@ -106,25 +106,25 @@ import java.sql.SQLException
 
 object ConexionBD {
 
-    // Connection settings 
+    // Configuración de la conexión 
     private const val HOST = "IP_HOST"
     private const val PORT = 3306
-    private const val DATABASE = "NOMBRE_BD" // Database name
+    private const val DATABASE = "NOMBRE_BD" // Nombre de la BD
     private const val USER = "USUARIO_BD"
     private const val PASSWORD = "PASSWORD_BD"
     
-    // JDBC URL for MySQL, used by Exposed
+    // URL JDBC para MySQL, usada por Exposed
     private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=Europe/Madrid"
 
-    // Exposed Database instance
-    lateinit var db: Database // EXPOSED DATABASE INSTANCE
+    // Propiedad para almacenar la instancia de la base de datos de Exposed
+    lateinit var db: Database // LA INSTANCIA DE LA CONEXIÓN EXPOSED
 
     /**
-     * Attempts to establish the connection with Exposed and initializes the DB schema.
+     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.
      */
     fun connect() {
         try {
-            // 1. Establish the database connection via Exposed
+            // 1. Establece la conexión con la BD a través de Exposed
             db = Database.connect(
                 url = URL,
                 user = USER,
@@ -132,9 +132,9 @@ object ConexionBD {
             )
             println("Conexión a MySQL establecida con éxito usando Exposed.")
 
-            // Pass 'db' to specify which connection to use
+            // Pasamos 'db' para indicar qué conexión usar
             transaction(db) {
-                // Creates the 'Usuarios' table (and any other imported tables)
+                // Crea las tablas (y cualquier otra tabla que definamos e importemos)
                 SchemaUtils.create(Usuarios)
                 println("Esquema de la tabla 'Usuarios' verificado/creado.")
             }
@@ -148,7 +148,7 @@ object ConexionBD {
     }
 
     /**
-     * Test function to verify the connection, keeping the structure from Unit 3.
+     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.
      */
     fun testConnection(): Boolean {
         return try {
