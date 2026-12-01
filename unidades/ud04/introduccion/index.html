@@ -2034,26 +2034,26 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8"></a>
 <a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="kd">object</span><span class="w"> </span><span class="nc">ConexionBD</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="c1">// Connection settings </span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="c1">// Configuración de la conexión </span>
 <a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;IP_HOST&quot;</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PORT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3306</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">DATABASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;NOMBRE_BD&quot;</span><span class="w"> </span><span class="c1">// Database name</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">DATABASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;NOMBRE_BD&quot;</span><span class="w"> </span><span class="c1">// Nombre de la BD</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">USER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;USUARIO_BD&quot;</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;PASSWORD_BD&quot;</span>
 <a id="__codelineno-1-17" name="__codelineno-1-17"></a>
-<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">    </span><span class="c1">// JDBC URL for MySQL, used by Exposed</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">    </span><span class="c1">// URL JDBC para MySQL, usada por Exposed</span>
 <a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;jdbc:mysql://</span><span class="si">$</span><span class="n">HOST</span><span class="s">:</span><span class="si">$</span><span class="n">PORT</span><span class="s">/</span><span class="si">$</span><span class="n">DATABASE</span><span class="s">?useSSL=false&amp;serverTimezone=Europe/Madrid&quot;</span>
 <a id="__codelineno-1-20" name="__codelineno-1-20"></a>
-<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="w">    </span><span class="c1">// Exposed Database instance</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="w">    </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">db</span><span class="p">:</span><span class="w"> </span><span class="n">Database</span><span class="w"> </span><span class="c1">// EXPOSED DATABASE INSTANCE</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="w">    </span><span class="c1">// Propiedad para almacenar la instancia de la base de datos de Exposed</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="w">    </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">db</span><span class="p">:</span><span class="w"> </span><span class="n">Database</span><span class="w"> </span><span class="c1">// LA INSTANCIA DE LA CONEXIÓN EXPOSED</span>
 <a id="__codelineno-1-23" name="__codelineno-1-23"></a>
 <a id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="w">    </span><span class="cm">/**</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="cm">     * Attempts to establish the connection with Exposed and initializes the DB schema.</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="cm">     * (CE b: ORM tool configuration)</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="cm">     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="cm">     * (CE b: Configuración de la herramienta ORM)</span>
 <a id="__codelineno-1-27" name="__codelineno-1-27"></a><span class="cm">     */</span>
 <a id="__codelineno-1-28" name="__codelineno-1-28"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">connect</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-29" name="__codelineno-1-29"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="w">            </span><span class="c1">// 1. Establish the database connection via Exposed</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="w">            </span><span class="c1">// 1. Establece la conexión con la BD a través de Exposed</span>
 <a id="__codelineno-1-31" name="__codelineno-1-31"></a><span class="w">            </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Database</span><span class="p">.</span><span class="na">connect</span><span class="p">(</span>
 <a id="__codelineno-1-32" name="__codelineno-1-32"></a><span class="w">                </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">URL</span><span class="p">,</span><span class="w"> </span>
 <a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="w">                </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">USER</span><span class="p">,</span><span class="w"> </span>
@@ -2072,7 +2072,7 @@
 <a id="__codelineno-1-46" name="__codelineno-1-46"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-1-47" name="__codelineno-1-47"></a>
 <a id="__codelineno-1-48" name="__codelineno-1-48"></a><span class="w">    </span><span class="cm">/**</span>
-<a id="__codelineno-1-49" name="__codelineno-1-49"></a><span class="cm">     * Test function to verify the connection, keeping the structure from Unit 3.</span>
+<a id="__codelineno-1-49" name="__codelineno-1-49"></a><span class="cm">     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.</span>
 <a id="__codelineno-1-50" name="__codelineno-1-50"></a><span class="cm">     */</span>
 <a id="__codelineno-1-51" name="__codelineno-1-51"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">testConnection</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-52" name="__codelineno-1-52"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>

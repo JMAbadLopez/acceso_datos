@@ -8,26 +8,26 @@ import schemas.Videojuegos
 
 object ConexionBD {
 
-    // Connection settings
+    // Configuración de la conexión
     private const val HOST = "localhost"
     private const val PORT = 3306
-    private const val DATABASE = "videojuegos_orm"   // Database name
+    private const val DATABASE = "videojuegos_orm"   // Nombre de la BD
     private const val USER = "root"
     private const val PASSWORD = ""
 
-    // JDBC URL for MySQL, used by Exposed
+    // URL JDBC para MySQL, usada por Exposed
     private val URL = "jdbc:mysql://$HOST:$PORT/$DATABASE?useSSL=false&serverTimezone=UTC"
 
-    // EXPOSED DATABASE INSTANCE
+    // LA INSTANCIA DE LA CONEXIÓN EXPOSED
     lateinit var db: Database
         private set
 
     /**
-     * Attempts to establish the connection with Exposed and initializes the DB schema.
-     * (CE b: ORM tool configuration)
+     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.
+     * (CE b: Configuración de la herramienta ORM)
      */
     fun connect() {
-        // 1. Establish the database connection via Exposed
+        // 1. Establece la conexión con la BD a través de Exposed
         db = Database.connect(
             url = URL,
             driver = "com.mysql.cj.jdbc.Driver",
@@ -35,17 +35,17 @@ object ConexionBD {
             password = PASSWORD
         )
 
-        // Pass 'db' to specify which connection to use
+        // Pasamos 'db' para indicar qué conexión usar
         transaction(db) {
-            // Creates the tables if they do not exist yet
+            // Crea las tablas si no existen
             SchemaUtils.create(Videojuegos, Usuarios, Listas, ListasVideojuegos)
         }
 
-        println("[ConexionBD] Connected to: $DATABASE")
+        println("[ConexionBD] Conectado a: $DATABASE")
     }
 
     /**
-     * Test function to verify the connection, keeping the structure from Unit 3.
+     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.
      */
     fun testConnection() {
         try {

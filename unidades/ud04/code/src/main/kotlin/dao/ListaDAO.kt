@@ -22,15 +22,15 @@ object ListaDAO {
 
     fun eliminarLista(id: Int) {
         transaction(ConexionBD.db) {
-            // Remove related entries in the junction table first
+            // Eliminamos primero las entradas relacionadas en la tabla intermedia
             ListasVideojuegos.deleteWhere { ListasVideojuegos.idLista eq id }
             Listas.deleteWhere { Listas.id eq id }
         }
     }
 
     /**
-     * Adds a videojuego to a lista using an explicit transaction.
-     * If the insertion fails, the entire transaction is rolled back.
+     * Añade un videojuego a una lista usando una transacción explícita.
+     * Si la inserción falla, toda la transacción se revierte.
      */
     fun anyadirALista(idLista: Int, idVideojuego: Int) {
         transaction(ConexionBD.db) {
@@ -39,11 +39,11 @@ object ListaDAO {
                 it[ListasVideojuegos.idVideojuego] = idVideojuego
             }
         }
-        println("Videojuego $idVideojuego added to lista $idLista.")
+        println("Videojuego $idVideojuego añadido a la lista $idLista.")
     }
 
     /**
-     * Returns all videojuegos belonging to a given lista via JOIN.
+     * Devuelve todos los videojuegos de una lista mediante JOIN.
      */
     fun obtenerVideojuegosDeUnaLista(idLista: Int): List<Videojuego> {
         return transaction(ConexionBD.db) {

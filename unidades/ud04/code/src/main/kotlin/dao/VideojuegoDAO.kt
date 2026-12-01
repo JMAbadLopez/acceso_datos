@@ -11,7 +11,7 @@ import schemas.Videojuegos
 
 object VideojuegoDAO {
 
-    // CE d: Applying object persistence mechanisms (INSERT)
+    // CE d: Aplicamos mecanismos de persistencia a los objetos (INSERT)
     fun insertarVideojuego(titulo: String, genero: String, anio: Int, nota: Double): Int {
         return transaction(ConexionBD.db) {
             Videojuegos.insert {
@@ -37,7 +37,7 @@ object VideojuegoDAO {
         }
     }
 
-    // CE e: Modifying the persistent object (UPDATE)
+    // CE e: Modificamos el objeto persistente (UPDATE)
     fun actualizarNota(id: Int, nuevaNota: Double) {
         transaction(ConexionBD.db) {
             Videojuegos.update({ Videojuegos.id eq id }) {
@@ -52,7 +52,7 @@ object VideojuegoDAO {
         }
     }
 
-    // CE f: Query with ordering — advanced queries
+    // CE f: Consulta con ordenación — consultas avanzadas
 
     fun filtrarPorGenero(genero: String): List<Videojuego> {
         return transaction(ConexionBD.db) {

@@ -22,7 +22,7 @@ object UsuarioDAO {
 
     fun eliminarUsuario(id: Int) {
         transaction(ConexionBD.db) {
-            // Remove related listas first to respect referential integrity
+            // Eliminamos primero las listas del usuario para respetar la integridad referencial
             Listas.deleteWhere { Listas.idUsuario eq id }
             Usuarios.deleteWhere { Usuarios.id eq id }
         }
