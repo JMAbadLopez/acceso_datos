@@ -1262,6 +1262,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Entrega
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1939,7 +1962,7 @@
 <h3 id="3-conexion-con-la-bd">3. Conexión con la BD</h3>
 <p>Vamos a preparar ahora nuestro <strong>Objeto de conexión a la Base de Datos</strong>.</p>
 <p>Como vimos en la anterior unidad, este objeto nos facilitará gestionar la manera en la que nos conectamos con nuestro servidor. En nuestro caso, seguiremos trabajando con <em>MySQL</em>.</p>
-<p>Aquí tienes el código de nuestro objeto <strong>ConexionDB</strong> (ubicado en <code>ConexionDB.kt</code>), con la configuración de la unidad anterior y la integración de Exposed.</p>
+<p>Aquí tienes el código de nuestro objeto <strong>ConexionBD</strong> (ubicado en <code>ConexionBD.kt</code>), con la configuración de la unidad anterior y la integración de Exposed.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
@@ -2009,28 +2032,28 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="k">import</span><span class="w"> </span><span class="nn">java.sql.SQLException</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="k">import</span><span class="w"> </span><span class="nn">java.sql.Connection</span><span class="w"> </span>
 <a id="__codelineno-1-8" name="__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="kd">object</span><span class="w"> </span><span class="nc">ConexionDB</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="kd">object</span><span class="w"> </span><span class="nc">ConexionBD</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10"></a>
-<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="c1">// Configuración de la unidad anterior </span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">    </span><span class="c1">// Connection settings </span>
 <a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;IP_HOST&quot;</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PORT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3306</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">DATABASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;NOMBRE_BD&quot;</span><span class="w"> </span><span class="c1">// Nombre de nuestra BD</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">DATABASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;NOMBRE_BD&quot;</span><span class="w"> </span><span class="c1">// Database name</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">USER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;USUARIO_BD&quot;</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;PASSWORD_BD&quot;</span>
 <a id="__codelineno-1-17" name="__codelineno-1-17"></a>
-<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">    </span><span class="c1">// URL JDBC para MySQL, ahora utilizada por Exposed</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="w">    </span><span class="c1">// JDBC URL for MySQL, used by Exposed</span>
 <a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;jdbc:mysql://</span><span class="si">$</span><span class="n">HOST</span><span class="s">:</span><span class="si">$</span><span class="n">PORT</span><span class="s">/</span><span class="si">$</span><span class="n">DATABASE</span><span class="s">?useSSL=false&amp;serverTimezone=Europe/Madrid&quot;</span>
 <a id="__codelineno-1-20" name="__codelineno-1-20"></a>
-<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="w">    </span><span class="c1">// Propiedad para almacenar la instancia de la base de datos de Exposed</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="w">    </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">db</span><span class="p">:</span><span class="w"> </span><span class="n">Database</span><span class="w"> </span><span class="c1">// LA INSTANCIA DE LA CONEXIÓN EXPOSED</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="w">    </span><span class="c1">// Exposed Database instance</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="w">    </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">db</span><span class="p">:</span><span class="w"> </span><span class="n">Database</span><span class="w"> </span><span class="c1">// EXPOSED DATABASE INSTANCE</span>
 <a id="__codelineno-1-23" name="__codelineno-1-23"></a>
 <a id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="w">    </span><span class="cm">/**</span>
-<a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="cm">     * Intenta establecer la conexión con Exposed e inicializa el esquema de la BD.</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="cm">     * (CE b: Configuración de la herramienta ORM)</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="cm">     * Attempts to establish the connection with Exposed and initializes the DB schema.</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="cm">     * (CE b: ORM tool configuration)</span>
 <a id="__codelineno-1-27" name="__codelineno-1-27"></a><span class="cm">     */</span>
-<a id="__codelineno-1-28" name="__codelineno-1-28"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">conectar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">connect</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-29" name="__codelineno-1-29"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="w">            </span><span class="c1">// 1. Establece la conexión con la base de datos a través de Exposed</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="w">            </span><span class="c1">// 1. Establish the database connection via Exposed</span>
 <a id="__codelineno-1-31" name="__codelineno-1-31"></a><span class="w">            </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Database</span><span class="p">.</span><span class="na">connect</span><span class="p">(</span>
 <a id="__codelineno-1-32" name="__codelineno-1-32"></a><span class="w">                </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">URL</span><span class="p">,</span><span class="w"> </span>
 <a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="w">                </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">USER</span><span class="p">,</span><span class="w"> </span>
@@ -2049,9 +2072,9 @@
 <a id="__codelineno-1-46" name="__codelineno-1-46"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-1-47" name="__codelineno-1-47"></a>
 <a id="__codelineno-1-48" name="__codelineno-1-48"></a><span class="w">    </span><span class="cm">/**</span>
-<a id="__codelineno-1-49" name="__codelineno-1-49"></a><span class="cm">     * Función de prueba para verificar la conexión, manteniendo la estructura de la Unidad 3.</span>
+<a id="__codelineno-1-49" name="__codelineno-1-49"></a><span class="cm">     * Test function to verify the connection, keeping the structure from Unit 3.</span>
 <a id="__codelineno-1-50" name="__codelineno-1-50"></a><span class="cm">     */</span>
-<a id="__codelineno-1-51" name="__codelineno-1-51"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">testConexion</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-51" name="__codelineno-1-51"></a><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">testConnection</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-52" name="__codelineno-1-52"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-53" name="__codelineno-1-53"></a><span class="w">            </span><span class="n">DriverManager</span><span class="p">.</span><span class="na">getConnection</span><span class="p">(</span><span class="n">URL</span><span class="p">,</span><span class="w"> </span><span class="n">USER</span><span class="p">,</span><span class="w"> </span><span class="n">PASSWORD</span><span class="p">)</span><span class="o">?.</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">-&gt;</span>
 <a id="__codelineno-1-54" name="__codelineno-1-54"></a><span class="w">                </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Test: Conexión JDBC pura establecida con éxito.&quot;</span><span class="p">)</span>
@@ -2076,19 +2099,19 @@
 <h5 id="por-que-lateinit">¿Por qué <code>lateinit</code>?</h5>
 <ul>
 <li><strong>Definición:</strong> <code>lateinit</code> es una palabra clave de Kotlin que significa "inicialización tardía" (<em>late initialization</em>).</li>
-<li><strong>Necesidad:</strong> La conexión a la base de datos es una operación de E/S que ocurre <strong>después</strong> de que el objeto <code>ConexionDB</code> se construye, específicamente dentro de la función <code>conectar()</code>.</li>
+<li><strong>Necesidad:</strong> La conexión a la base de datos es una operación de E/S que ocurre <strong>después</strong> de que el objeto <code>ConexionBD</code> se construye, específicamente dentro de la función <code>conectar()</code>.</li>
 <li><strong>Solución:</strong> Al usar <code>lateinit</code>, le decimos al compilador de Kotlin: "Confía en mí, esta variable será inicializada con un valor válido antes de que sea utilizada por primera vez." Esto evita errores de compilación sin forzarnos a declarar la variable como <code>null</code> o inicializarla con un valor falso.</li>
 </ul>
 <h5 id="uso-dentro-de-exposed-la-transaccion">Uso dentro de Exposed: La Transacción</h5>
 <p>La variable <code>db</code> se utiliza como argumento obligatorio en los bloques transaccionales:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
 <span class="normal"><a href="#__codelineno-3-2">2</a></span>
-<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="c1">// Aquí se ejecutan consultas o DDL</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <ul>
-<li>Al pasar <code>ConexionDB.db</code> a la función <code>transaction()</code>, aseguramos que Exposed dirija todas las sentencias SQL (INSERT, SELECT, CREATE TABLE) al servidor MySQL que definimos en la <code>URL</code>.</li>
+<li>Al pasar <code>ConexionBD.db</code> a la función <code>transaction()</code>, aseguramos que Exposed dirija todas las sentencias SQL (INSERT, SELECT, CREATE TABLE) al servidor MySQL que definimos en la <code>URL</code>.</li>
 </ul>
 <h2 id="practica-1-creacion-del-proyecto-y-la-base-de-datos">🎯 <strong>Práctica 1. Creación del Proyecto y la Base de Datos</strong></h2>
 <p>Comenzaremos con nuestro proyecto. Como siempre, preparemos el entorno para poder trabajar durante toda la <strong>Unidad 4</strong> con el <strong>ORM Exposed</strong>.</p>
@@ -2097,9 +2120,9 @@
 <ol>
 <li>Crea un nuevo proyecto Kotlin/JVM en IntelliJ y nómbralo <strong><code>videojuegos-orm</code></strong>.</li>
 <li>Actualiza el fichero <code>build.gradle.kts</code> con las dependencias de Exposed y el driver MySQL tal como se indica en el ejemplo del profesor.</li>
-<li>Crea el archivo <code>ConexionDB.kt</code> y configúralo para conectarte a tu servidor MySQL (base de datos <code>videojuegos</code>).</li>
+<li>Crea el archivo <code>ConexionBD.kt</code> y configúralo para conectarte a tu servidor MySQL (base de datos <code>videojuegos</code>).</li>
 <li>Crea el archivo <code>Main.kt</code> con la función <code>main</code>.</li>
-<li>Ejecuta la función <code>testConexion()</code> para asegurarte de que tu servidor MySQL está operativo y la conexión es correcta.</li>
+<li>Ejecuta la función <code>testConnection()</code> para asegurarte de que tu servidor MySQL está operativo y la conexión es correcta.</li>
 </ol>
 </div>
 <div class="admonition example">
@@ -2116,15 +2139,15 @@
 <p>❌ C) Exposed sigue necesitando un SGBD externo (MySQL, PostgreSQL, etc.). Lo que hace es abstraer la comunicación con ese servidor, no eliminarlo.</p>
 <p>❌ D) Ambos mecanismos ofrecen protección frente a inyección SQL cuando se usan correctamente (PreparedStatement en JDBC, DSL en Exposed). Ninguno es inherentemente más seguro que el otro por defecto.</p>
 </details>
-<p><strong>Pregunta 2: En el objeto <code>ConexionDB</code>, la variable <code>db</code> se declara con <code>lateinit</code>. ¿Por qué es necesario usar <code>lateinit</code> en lugar de inicializarla directamente?</strong></p>
+<p><strong>Pregunta 2: En el objeto <code>ConexionBD</code>, la variable <code>db</code> se declara con <code>lateinit</code>. ¿Por qué es necesario usar <code>lateinit</code> en lugar de inicializarla directamente?</strong></p>
 <p>A) Porque <code>Database</code> no es un tipo nullable y Kotlin obliga a usar <code>lateinit</code> para cualquier objeto de librerías externas.</p>
-<p>B) Porque la conexión a la base de datos es una operación de E/S que ocurre en tiempo de ejecución dentro de <code>conectar()</code>, después de que el objeto <code>ConexionDB</code> ya ha sido construido; <code>lateinit</code> permite declarar la variable sin asignarle valor hasta ese momento.</p>
+<p>B) Porque la conexión a la base de datos es una operación de E/S que ocurre en tiempo de ejecución dentro de <code>conectar()</code>, después de que el objeto <code>ConexionBD</code> ya ha sido construido; <code>lateinit</code> permite declarar la variable sin asignarle valor hasta ese momento.</p>
 <p>C) Porque <code>lateinit</code> hace que la conexión sea más rápida al deferirla hasta el primer uso en una consulta.</p>
 <p>D) Porque Kotlin no permite declarar propiedades de tipo <code>Database</code> dentro de un <code>object</code> sin <code>lateinit</code>.</p>
 <details class="quote">
 <summary>Solución</summary>
 <p>❌ A) <code>lateinit</code> no es obligatorio para tipos no-nullable de librerías externas. Es una elección del diseño, no una imposición del compilador.</p>
-<p>✅ B) El <code>object ConexionDB</code> se inicializa de forma lazy al primer acceso, pero la variable <code>db</code> no puede recibir su valor hasta que se ejecute <code>conectar()</code>. <code>lateinit</code> le dice al compilador "confía en mí, esta variable tendrá valor antes de usarse" y evita declarar <code>db</code> como nullable (<code>Database?</code>), lo que obligaría a usar <code>?.</code> en cada uso.</p>
+<p>✅ B) El <code>object ConexionBD</code> se inicializa de forma lazy al primer acceso, pero la variable <code>db</code> no puede recibir su valor hasta que se ejecute <code>conectar()</code>. <code>lateinit</code> le dice al compilador "confía en mí, esta variable tendrá valor antes de usarse" y evita declarar <code>db</code> como nullable (<code>Database?</code>), lo que obligaría a usar <code>?.</code> en cada uso.</p>
 <p>❌ C) <code>lateinit</code> no acelera ninguna operación. Solo pospone la inicialización hasta que el programador la ejecute explícitamente.</p>
 <p>❌ D) Kotlin sí permite propiedades no-nullable en <code>object</code>, siempre que se inicialicen en la declaración o en el bloque <code>init</code>. <code>lateinit</code> es necesario aquí porque la inicialización ocurre en una función posterior.</p>
 </details>

@@ -1304,6 +1304,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Entrega
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1908,12 +1931,12 @@
 <span class="normal"><a href="#__codelineno-0-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.exposed.sql.transactions.transaction</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1">// Todas las operaciones CRUD deben ir dentro de este bloque</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="c1">// Aquí ejecutamos las inserciones, consultas o actualizaciones.</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <blockquote>
-<p><strong>¡Importante!</strong> El argumento <code>ConexionDB.db</code> nos asegura que la transacción se ejecute en nuestra base de datos MySQL configurada.</p>
+<p><strong>¡Importante!</strong> El argumento <code>ConexionBD.db</code> nos asegura que la transacción se ejecute en nuestra base de datos MySQL configurada.</p>
 </blockquote>
 <h2 id="2-operacion-c-creacion-insertar-registros">2. Operación C: Creación (Insertar Registros)</h2>
 <p>La inserción es el primer mecanismo de persistencia. Utilizamos el método <code>insert</code> en nuestro objeto <code>Usuarios</code> y le pasamos un bloque <em>lambda</em> para definir los valores.</p>
@@ -1937,17 +1960,17 @@
 <span class="normal"><a href="#__codelineno-1-17">17</a></span>
 <span class="normal"><a href="#__codelineno-1-18">18</a></span>
 <span class="normal"><a href="#__codelineno-1-19">19</a></span>
-<span class="normal"><a href="#__codelineno-1-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">Usuarios</span><span class="w"> </span><span class="c1">// Importamos el objeto de la tabla</span>
+<span class="normal"><a href="#__codelineno-1-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">Usuarios</span><span class="w"> </span><span class="c1">// Import the table object</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.exposed.sql.insert</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.exposed.sql.transactions.transaction</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5"></a>
 <a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">insertarUsuario</span><span class="p">(</span><span class="n">nombre</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">mail</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">passwordHash</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">fechaNac</span><span class="p">:</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">    </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="w">    </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">        </span><span class="c1">// 1. Ejecutamos la función insert en el objeto de la tabla</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">        </span><span class="c1">// 1. Execute the insert function on the table object</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">idGenerado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">insert</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">            </span><span class="c1">// CE d: Aplicamos mecanismos de persistencia a los objetos</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">            </span><span class="c1">// CE d: Applying object persistence mechanisms</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">            </span><span class="nb">it</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">nombre</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">            </span><span class="nb">it</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">mail</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mail</span>
 <a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">            </span><span class="nb">it</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">password</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">passwordHash</span>
@@ -1981,7 +2004,7 @@
 <span class="normal"><a href="#__codelineno-3-5">5</a></span>
 <span class="normal"><a href="#__codelineno-3-6">6</a></span>
 <span class="normal"><a href="#__codelineno-3-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">conectar</span><span class="p">()</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3"></a>
 <a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">    </span><span class="n">insertarUsuario</span><span class="p">(</span><span class="s">&quot;Atenea&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;atenea@mail.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hash123&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">1999</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">20</span><span class="p">))</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">    </span><span class="n">insertarUsuario</span><span class="p">(</span><span class="s">&quot;Hera&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hera@mail.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;hash456&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">2004</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">15</span><span class="p">))</span>
@@ -2029,7 +2052,7 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3"></a>
 <a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">obtenerTodosLosUsuarios</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">UsuarioDTO</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a>
 <a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">        </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">selectAll</span><span class="p">()</span><span class="w"> </span><span class="c1">// Seleccionamos todas las filas de la tabla</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resultRow</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="c1">// Mapeamos cada fila a nuestro objeto UsuarioDTO</span>
@@ -2100,11 +2123,11 @@
 <a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.exposed.sql.SqlExpressionBuilder.eq</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5"></a>
 <a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">actualizarMail</span><span class="p">(</span><span class="n">usuarioId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">nuevoMail</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="w">    </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="w">    </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-8" name="__codelineno-8-8"></a>
-<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="w">        </span><span class="c1">// 1. Usamos la función update y le pasamos la condición &#39;where&#39;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="w">        </span><span class="c1">// 1. Use the update function with the &#39;where&#39; condition</span>
 <a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">filasAfectadas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">update</span><span class="p">({</span><span class="w"> </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="n">eq</span><span class="w"> </span><span class="n">usuarioId</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="w">            </span><span class="c1">// CE e: Modificamos el objeto persistente</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="w">            </span><span class="c1">// CE e: Modifying the persistent object</span>
 <a id="__codelineno-8-12" name="__codelineno-8-12"></a><span class="w">            </span><span class="nb">it</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">mail</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevoMail</span>
 <a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-8-14" name="__codelineno-8-14"></a>
@@ -2155,9 +2178,9 @@
 <a id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.jetbrains.exposed.sql.SqlExpressionBuilder.eq</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5"></a>
 <a id="__codelineno-11-6" name="__codelineno-11-6"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">eliminarUsuario</span><span class="p">(</span><span class="n">usuarioId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="w">    </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a><span class="w">    </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-11-8" name="__codelineno-11-8"></a>
-<a id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="w">        </span><span class="c1">// 1. Usamos la función deleteWhere y definimos la condición</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="w">        </span><span class="c1">// 1. Use deleteWhere and define the condition</span>
 <a id="__codelineno-11-10" name="__codelineno-11-10"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">filasAfectadas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">deleteWhere</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="n">eq</span><span class="w"> </span><span class="n">usuarioId</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-11-11" name="__codelineno-11-11"></a>
 <a id="__codelineno-11-12" name="__codelineno-11-12"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">filasAfectadas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -2223,7 +2246,7 @@
 <li><code>fun eliminarVideojuego(id: Int)</code> → DELETE por ID.</li>
 </ul>
 </li>
-<li>Asegúrate de que <strong>todas</strong> las funciones están dentro de <code>transaction(ConexionDB.db) { ... }</code>.</li>
+<li>Asegúrate de que <strong>todas</strong> las funciones están dentro de <code>transaction(ConexionBD.db) { ... }</code>.</li>
 <li>En <code>Main.kt</code>, llama a las funciones para simular la gestión del catálogo:<ul>
 <li>Inserta los 5 videojuegos del proyecto: <em>Zelda: Breath of the Wild</em>, <em>Red Dead Redemption 2</em>, <em>Hades</em>, <em>Hollow Knight</em> y <em>Celeste</em>.</li>
 <li>Lista todos los videojuegos.</li>

@@ -14,7 +14,7 @@
         <link rel="prev" href="../operaciones/">
       
       
-        <link rel="next" href="../../ud05/introduccion/">
+        <link rel="next" href="../entrega/">
       
       
       <link rel="icon" href="../../../assets/images/camp.png">
@@ -1235,6 +1235,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Entrega
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1820,7 +1843,7 @@
 <span class="normal"><a href="#__codelineno-0-16">16</a></span>
 <span class="normal"><a href="#__codelineno-0-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">obtenerUsuariosMayoresQue</span><span class="p">(</span><span class="n">fechaLimite</span><span class="p">:</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">UsuarioDTO</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">        </span><span class="c1">// WHERE fecha_nacimiento &lt; &#39;fechaLimite&#39;</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">        </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">selectAll</span><span class="p">().</span><span class="na">where</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">fechaNacimiento</span><span class="w"> </span><span class="n">less</span><span class="w"> </span><span class="n">fechaLimite</span><span class="w"> </span><span class="p">}</span>
@@ -1860,7 +1883,7 @@
 <span class="normal"><a href="#__codelineno-2-12">12</a></span>
 <span class="normal"><a href="#__codelineno-2-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">conectar</span><span class="p">()</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">connect</span><span class="p">()</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4"></a>
 <a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fechaLimite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">2001</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">consulta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obtenerUsuariosMayoresQue</span><span class="p">(</span><span class="n">fechaLimite</span><span class="p">)</span>
@@ -1897,13 +1920,13 @@
 <span class="normal"><a href="#__codelineno-3-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">buscarUsuariosPorFiltro</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">UsuarioDTO</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">limiteNacimiento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">2000</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5"></a>
 <a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">        </span><span class="c1">// WHERE nombre LIKE &#39;I%&#39; AND fecha_nacimiento &gt; &#39;2000-01-01&#39;</span>
 <a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">        </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">selectAll</span><span class="p">()</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">            </span><span class="p">.</span><span class="na">where</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="n">like</span><span class="w"> </span><span class="s">&quot;A%&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="p">(</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">fechaNacimiento</span><span class="w"> </span><span class="n">greater</span><span class="w"> </span><span class="n">limiteNacimiento</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resultRow</span><span class="w"> </span><span class="o">-&gt;</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="w">            </span><span class="c1">// ... (Mapeo a UsuarioDTO)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="w">            </span><span class="c1">// ... (Map to UsuarioDTO)</span>
 <a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="w">            </span><span class="n">UsuarioDTO</span><span class="p">(</span>
 <a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">                </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resultRow</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">id</span><span class="o">]</span><span class="p">,</span>
 <a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="w">                </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resultRow</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">nombre</span><span class="o">]</span><span class="p">,</span>
@@ -1954,13 +1977,13 @@
 <span class="normal"><a href="#__codelineno-6-17">17</a></span>
 <span class="normal"><a href="#__codelineno-6-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">obtenerUsuariosOrdenadosPorNacimiento</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">UsuarioDTO</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionDB</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">        </span><span class="c1">// CE f: Consulta con ordenación.</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">transaction</span><span class="p">(</span><span class="n">ConexionBD</span><span class="p">.</span><span class="na">db</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">        </span><span class="c1">// CE f: Query with ordering</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">        </span><span class="c1">// SELECT * FROM usuarios ORDER BY fecha_nacimiento DESC</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">        </span><span class="n">Usuarios</span><span class="p">.</span><span class="na">selectAll</span><span class="p">()</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">            </span><span class="p">.</span><span class="na">orderBy</span><span class="p">(</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">fechaNacimiento</span><span class="p">,</span><span class="w"> </span><span class="n">SortOrder</span><span class="p">.</span><span class="na">DESC</span><span class="p">)</span><span class="w"> </span><span class="c1">// DESC: del más reciente al más antiguo</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">            </span><span class="p">.</span><span class="na">orderBy</span><span class="p">(</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">fechaNacimiento</span><span class="p">,</span><span class="w"> </span><span class="n">SortOrder</span><span class="p">.</span><span class="na">DESC</span><span class="p">)</span><span class="w"> </span><span class="c1">// DESC: from most recent to oldest</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resultRow</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span>
-<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="w">                </span><span class="c1">// ... (Mapeo a UsuarioDTO)</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="w">                </span><span class="c1">// ... (Map to UsuarioDTO)</span>
 <a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="w">                </span><span class="n">UsuarioDTO</span><span class="p">(</span>
 <a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="w">                    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resultRow</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">id</span><span class="o">]</span><span class="p">,</span>
 <a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="w">                    </span><span class="n">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resultRow</span><span class="o">[</span><span class="n">Usuarios</span><span class="p">.</span><span class="na">nombre</span><span class="o">]</span><span class="p">,</span>
@@ -2105,13 +2128,13 @@
         
         
           
-          <a href="../../ud05/introduccion/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Introducción">
+          <a href="../entrega/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Entrega">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Siguiente
               </span>
               <div class="md-ellipsis">
-                Introducción
+                Entrega
               </div>
             </div>
             <div class="md-footer__button md-icon">
