@@ -17,18 +17,21 @@ fun main() {
     val fechaLimite = LocalDate.of(2001, 1, 1)
     val consulta = obtenerUsuariosMayoresQue(fechaLimite)
 
+    println("--- USUARIOS mayores de 25 años ---")
     consulta.forEach { usuario ->
         println("ID: ${usuario.id} | Nombre: ${usuario.nombre} | Email: ${usuario.mail}")
     }
 
     val consultaFiltro = buscarUsuariosPorFiltro()
 
+    println("--- USUARIOS cuyo nombre empiece por 'I' y nacidos después de 2000 ---")
     consultaFiltro.forEach { usuario ->
         println("ID: ${usuario.id} | Nombre: ${usuario.nombre} | Email: ${usuario.mail}")
     }
 
     val consultaOrdenacion = obtenerUsuariosOrdenadosPorNacimiento()
 
+    println("--- USUARIOS ordenados por fecha nacimiento ---")
     consultaOrdenacion.forEach { usuario ->
         println("ID: ${usuario.id} | Nombre: ${usuario.nombre} | Email: ${usuario.mail}")
     }

@@ -83,7 +83,7 @@ fun buscarUsuariosPorFiltro(): List<UsuarioDTO> {
 
         // WHERE nombre LIKE 'I%' AND fecha_nacimiento > '2000-01-01'
         Usuarios.selectAll()
-            .where { (Usuarios.nombre like "A%") and (Usuarios.fechaNacimiento greater limiteNacimiento) }
+            .where { (Usuarios.nombre like "I%") and (Usuarios.fechaNacimiento greater limiteNacimiento) }
             .map { resultRow ->
             // ... (Mapeo a UsuarioDTO)
             UsuarioDTO(
@@ -228,4 +228,3 @@ Añade las consultas avanzadas al `VideojuegoDAO.kt` del **Catálogo de Videojue
 
     !!! danger "Reto extra"
         Implementa `fun obtenerVideojuegosConFiltroCompuesto(genero: String, notaMinima: Double)` que combine `genero eq` y `nota greaterEq` con el operador `and`.
-
