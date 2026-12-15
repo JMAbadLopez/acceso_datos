@@ -1,15 +1,15 @@
-# Entrega: Catálogo de Videojuegos con ORM
+# Práctica 5: Catálogo de Videojuegos con ORM
 
-!!! danger "📁 Entrega Final"
-    Esta es la entrega definitiva de la UD4. El proyecto debe ejecutarse sin errores para poder ser calificado.
+!!! danger "📁 Entrega"
+    Esta práctica será parte de la **entrega final junto con la Unidad 5**. El proyecto debe ejecutarse sin errores para poder ser calificado.
 
-## 🎯 Proyecto final: Catálogo de Videojuegos con Exposed
+## 🎯 Práctica 5: Catálogo de Videojuegos con Exposed
 
-!!! warning "🎯 Proyecto final: Catálogo de Videojuegos con Exposed"
+!!! warning "🎯 Práctica 5: Catálogo de Videojuegos con Exposed"
 
     A lo largo de las prácticas has construido una aplicación de gestión de un catálogo de videojuegos usando **Kotlin Exposed** como ORM. Has definido esquemas como objetos Kotlin, implementado operaciones CRUD dentro de transacciones y realizado consultas con filtros y ordenación.
 
-    En esta entrega final integras todo lo construido y lo amplías con una nueva entidad: **el Usuario**. Las listas de videojuegos ya no son anónimas, sino que pertenecen a un usuario concreto.
+    En esta práctica integras todo lo construido y lo amplías con una nueva entidad: **el Usuario**. Las listas de videojuegos ya no son anónimas, sino que pertenecen a un usuario concreto.
 
     !!! warning "Requisito imprescindible"
         No debe existir ningún rastro de los ejemplos del profesor (la clase `UsuarioDTO`, ni el objeto `Usuarios` con columnas `mail`, `nombre` y `fechaRegistro` usados en los ejercicios de la unidad). La entrega contendrá únicamente los archivos de **tu proyecto**: `ConexionBD.kt`, tus esquemas (`object`), tus DAOs y `Main.kt`.
@@ -96,25 +96,3 @@
         - **Añadir un videojuego a una lista** (opción 12) debe usar `anyadirALista(idLista, idVideojuego)`, que internamente envuelve la inserción en `transaction { }`.
         - Al **eliminar un usuario** (opción 9), ten en cuenta la integridad referencial: si ese usuario tiene listas asociadas, deberás eliminarlas antes (o configurar la FK con `ON DELETE CASCADE`).
         - **Ver videojuegos de una lista** (opción 13) debe realizar el JOIN con `obtenerVideojuegosDeUnaLista(idLista)`.
-
-    ### Documentación: El Fichero LEEME.md
-
-    Tu proyecto debe incluir un fichero `LEEME.md` con al menos estas secciones:
-
-    * **Nombre del proyecto y breve descripción**.
-    * **Esquemas de Base de Datos**: nombres de tablas, columnas y relaciones (FK). Incluye el diagrama ER o describe las relaciones.
-    * **Instrucciones de Ejecución**: requisitos (JDK, MySQL), cómo configurar la conexión en `ConexionBD.kt` y cómo ejecutar.
-    * **Decisiones de Diseño** (Opcional pero Recomendado): ¿qué campos tiene la tabla `usuarios`? ¿cómo has gestionado la integridad referencial al eliminar un usuario?
-
-    ### Criterios de Evaluación
-
-    | Criterio | Puntos |
-    |---|---|
-    | Esquemas Exposed correctos (`Videojuegos`, `Usuarios`, `Listas` con FK, `ListasVideojuegos`) | 2 |
-    | CRUD completo de `VideojuegoDAO` | 2 |
-    | Consultas avanzadas en `VideojuegoDAO` (filtros, top 3, año) | 2 |
-    | `UsuarioDAO` con insertar y eliminar | 1 |
-    | `ListaDAO` con JOIN, transacción en `anyadirALista` y `idUsuario` en `insertarLista` | 2 |
-    | Menú funcional en `Main.kt` (3 bloques) | 0,5 |
-    | `LEEME.md` completo | 0,5 |
-    | **Total** | **10** |
