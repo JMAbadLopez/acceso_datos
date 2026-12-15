@@ -1,0 +1,12 @@
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/dao/ListaDAO.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/models/Videojuego.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/schemas/Listas.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/schemas/Videojuegos.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/schemas/Usuarios.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/dao/VideojuegoDAO.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/schemas/ListasVideojuegos.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/Main.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/models/Lista.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/models/Usuario.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/dao/UsuarioDAO.kt
+/Users/jose/Library/CloudStorage/GoogleDrive-abadlopez.jm@gmail.com/Mi unidad/02_Educacion/02_MATERIAL/repositorios/acceso_datos/site/unidades/ud04/code/src/main/kotlin/ConexionBD.kt
